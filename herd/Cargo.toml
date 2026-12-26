@@ -1,0 +1,12 @@
+[package]
+name = "herd"
+version = "0.1.0"
+edition = "2024"
+description = "A synthetic home of coding-agent sessions, the same from the same seed on any machine"
+license = "MIT"
+publish = false
+
+[dependencies]
+
+[profile.release]
+opt-level = 3
