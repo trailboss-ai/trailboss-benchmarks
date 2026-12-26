@@ -34,8 +34,12 @@ const WORDS: [&str; 64] = [
 /// splitmix64: small, fast, and the same everywhere.
 struct Rng(u64);
 impl Rng {
+    /// Item i's stream, mixed once: unmixed, the streams of nearby items share draws, and
+    /// different sessions hold the same runs of words.
     fn new(seed: u64, i: u64) -> Self {
-        Rng(seed ^ i.wrapping_mul(0x9E37_79B9_7F4A_7C15))
+        let mut r = Rng(seed ^ i.wrapping_mul(0x9E37_79B9_7F4A_7C15));
+        r.0 = r.next() ^ seed;
+        r
     }
     fn next(&mut self) -> u64 {
         self.0 = self.0.wrapping_add(0x9E37_79B9_7F4A_7C15);
@@ -392,6 +396,24 @@ fn main() {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn no_two_sessions_share_a_run_of_words() {
+        // Unmixed, a session's stream is a nearby session's shifted by a few draws, and long
+        // runs of its words turn up in the other.
+        let mut seen = std::collections::HashMap::new();
+        for i in 0..2000 {
+            for t in session(1, i).turns {
+                for text in [t.prompt, t.reply] {
+                    let w: Vec<&str> = text.split(' ').collect();
+                    for run in w.windows(10) {
+                        let first = *seen.entry(run.join(" ")).or_insert(i);
+                        assert_eq!(first, i, "sessions {first} and {i} share {run:?}");
+                    }
+                }
+            }
+        }
+    }
 
     #[test]
     fn same_seed_same_bytes() {

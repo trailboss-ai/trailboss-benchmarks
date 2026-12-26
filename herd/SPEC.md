@@ -1,6 +1,6 @@
 # The herd profile
 
-A home of coding-agent sessions, as a person who has used Claude Code and Codex for a year would have, written by `herd` in the agents' own file formats. Every byte follows from a seed by integer arithmetic (splitmix64), so any machine writes the same home, and nothing needs downloading.
+A home of coding-agent sessions, as a person who has used Claude Code and Codex for a year would have, written by `herd` in the agents' own file formats. Every byte follows from a seed by integer arithmetic (splitmix64, each session's stream mixed once from the seed and its index), so any machine writes the same home, and nothing needs downloading.
 
 ## Sessions
 
