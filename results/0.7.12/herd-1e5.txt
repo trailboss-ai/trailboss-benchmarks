@@ -1,0 +1,26 @@
+== trailboss trailboss 0.7.12 (api 1), herd: SESSIONS=100000 ADD=1000 SEED=1 RUNS=5
+== machine: 4 CPUs, 16 GB, Linux 7.0.0-1020-azure
+home: 100000 sessions, 698.8 MB Claude Code + 306.2 MB Codex, written in 2.13 s
+
+== index
+first scan:        184.21 s, peak 52536 kB, index 1570.0 MB
+after 1000 more:   4.22 s, peak 40792 kB, index 1584.9 MB
+nothing new:       2.17 s, peak 40092 kB
+
+== commands (each 5 times; median and worst wall time, worst peak memory)
+sessions                     median 4.310 s, worst 4.600 s, peak 48076 kB
+sessions -n 1000             median 4.570 s, worst 4.870 s, peak 51972 kB
+sessions --filter p007       median 4.570 s, worst 5.320 s, peak 47492 kB
+search (common word)         median 2.820 s, worst 3.130 s, peak 39424 kB
+search (rare word)           median 2.380 s, worst 2.630 s, peak 39068 kB
+usage                        median 4.530 s, worst 4.610 s, peak 40120 kB
+usage --by model             median 4.030 s, worst 4.240 s, peak 39944 kB
+usage --by project           median 3.930 s, worst 4.640 s, peak 39948 kB
+usage --by session           median 4.400 s, worst 5.340 s, peak 246292 kB
+insights                     median 11.800 s, worst 12.410 s, peak 46000 kB
+thread                       median 2.140 s, worst 2.300 s, peak 41500 kB
+statusline                   median 0.000 s, worst 2.590 s, peak 39840 kB
+
+== checks against the seed
+expected: sessions=101000 claude=75707 codex=25293 responses=1088561 input=2722207617 output=1100760002 cache_read=54451442476 cache_write=2040070269 rare=101
+every check passed
