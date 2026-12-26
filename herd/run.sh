@@ -9,7 +9,9 @@
 #
 # Settings, from the environment:
 #   TRAILBOSS_BIN  the binary (default: trailboss on PATH)
-#   WORK           where the home goes (default: ./work; it is deleted first)
+#   WORK           where the home goes (default: /dev/shm/herd; it is deleted first). On this
+#                  machine it must be on a tmpfs, so a run's gigabytes of writes spare the disk;
+#                  only a GitHub runner, thrown away after, may use its disk
 #   SESSIONS       sessions in the home before the first index (default 10000)
 #   ADD            sessions added after it, before the second (default SESSIONS / 100)
 #   PARTS          generators run in parallel (default: the CPU count)
@@ -21,7 +23,12 @@
 set -euo pipefail
 here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 tb=${TRAILBOSS_BIN:-trailboss}
-work=${WORK:-$PWD/work}
+work=${WORK:-/dev/shm/herd}
+mkdir -p "$work"
+if [ "${GITHUB_ACTIONS:-}" != true ] && [ "$(stat -f -c %T "$work")" != tmpfs ]; then
+  echo "run: $work is not on a tmpfs; set WORK to a folder under /dev/shm or another tmpfs" >&2
+  exit 1
+fi
 sessions=${SESSIONS:-10000} add=${ADD:-$((${SESSIONS:-10000} / 100))}
 parts=${PARTS:-$(nproc)} seed=${SEED:-1} runs=${RUNS:-5}
 tb=$(command -v "$tb") || { echo "run: no trailboss binary (set TRAILBOSS_BIN)" >&2; exit 1; }

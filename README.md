@@ -22,8 +22,10 @@ herd/target/release/herd totals --sessions 10000            # what they hold
 4. the answers checked against the seed (`herd totals`): every session listed, per agent; the replies and the four token counts of `usage --by all`; and the sessions `search` finds with the rare word. It fails if any differs.
 
 ```sh
-TRAILBOSS_BIN=/path/to/trailboss SESSIONS=100000 WORK=/tmp/herd herd/run.sh
+TRAILBOSS_BIN=/path/to/trailboss SESSIONS=100000 herd/run.sh
 ```
+
+A run writes gigabytes (the home, then the index), so on your own machine `WORK` must be on a tmpfs, to spare the disk: it defaults to `/dev/shm/herd`, and `run.sh` refuses a folder that isn't on one. Only the workflow's runner, thrown away after, uses its disk.
 
 | Figure | Settings |
 |---|---|
