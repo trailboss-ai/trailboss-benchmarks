@@ -1,26 +1,26 @@
 == trailboss trailboss 0.7.11 (api 1), herd: SESSIONS=10000 ADD=100 SEED=1 RUNS=5
 == machine: 24 CPUs, 65 GB, Linux 7.3.11-300.fc45.x86_64
-home: 10000 sessions, 70.4 MB Claude Code + 30.1 MB Codex, written in 0.06 s
+home: 10000 sessions, 68.7 MB Claude Code + 31.9 MB Codex, written in 0.03 s
 
 == index
-first scan:        3.29 s, peak 15040 kB, index 157.1 MB
-after 100 more:   0.11 s, peak 14592 kB, index 159.6 MB
-nothing new:       0.06 s, peak 14064 kB
+first scan:        5.36 s, peak 10732 kB, index 156.3 MB
+after 100 more:   0.13 s, peak 10804 kB, index 158.0 MB
+nothing new:       0.08 s, peak 10068 kB
 
 == commands (each 5 times; median and worst wall time, worst peak memory)
-sessions                     median 1.810 s, worst 1.930 s, peak 16192 kB
-sessions -n 1000             median 1.740 s, worst 1.830 s, peak 19144 kB
-sessions --filter p007       median 0.230 s, worst 0.230 s, peak 15980 kB
-search (common word)         median 0.080 s, worst 0.090 s, peak 16012 kB
-search (rare word)           median 0.070 s, worst 0.080 s, peak 14480 kB
-usage                        median 0.190 s, worst 0.190 s, peak 16152 kB
-usage --by model             median 0.140 s, worst 0.160 s, peak 16108 kB
-usage --by project           median 0.150 s, worst 0.170 s, peak 15992 kB
-usage --by session           median 0.170 s, worst 0.180 s, peak 27620 kB
-insights                     median 0.490 s, worst 0.510 s, peak 16248 kB
-thread                       median 0.070 s, worst 0.070 s, peak 14292 kB
-statusline                   median 0.000 s, worst 0.370 s, peak 14416 kB
+sessions                     median 5.110 s, worst 5.120 s, peak 12712 kB
+sessions -n 1000             median 5.110 s, worst 5.120 s, peak 15948 kB
+sessions --filter p007       median 0.330 s, worst 0.340 s, peak 12860 kB
+search (common word)         median 0.100 s, worst 0.110 s, peak 10708 kB
+search (rare word)           median 0.080 s, worst 0.080 s, peak 10564 kB
+usage                        median 0.230 s, worst 0.230 s, peak 11288 kB
+usage --by model             median 0.200 s, worst 0.200 s, peak 11088 kB
+usage --by project           median 0.210 s, worst 0.210 s, peak 11072 kB
+usage --by session           median 0.240 s, worst 0.260 s, peak 22720 kB
+insights                     median 1.010 s, worst 1.010 s, peak 12056 kB
+thread                       median 0.080 s, worst 0.080 s, peak 10264 kB
+statusline                   median 0.000 s, worst 0.390 s, peak 10036 kB
 
 == checks against the seed
-expected: sessions=10100 claude=7621 codex=2479 responses=109352 input=271274895 output=108518205 cache_read=5477996113 cache_write=210099301 rare=11
+expected: sessions=10100 claude=7607 codex=2493 responses=108766 input=272367010 output=109974252 cache_read=5464064766 cache_write=200709373 rare=11
 every check passed
