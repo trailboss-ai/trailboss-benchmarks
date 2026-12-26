@@ -1,6 +1,6 @@
 # 0.7.11
 
-Two runs of the herd profile with Trailboss 0.7.11 on one machine (24 CPUs, 64 GB, Linux 7.3), the work folder on a tmpfs, `RUNS=5`, at herd `c681238`:
+Two runs of the herd profile with Trailboss 0.7.11 on one machine (24 CPUs, 64 GB, Linux 7.3), the work folder on a tmpfs, `RUNS=5`, at herd `c681238`, with the release's static x86_64 binary, sha256 `9a86227b59a0d6cb4973d751a4e9bba1feb2665f47b554327eeb09c7085b0b6e` (the logs predate the line that records both):
 
 - [herd-1e4.txt](herd-1e4.txt): `SESSIONS=10000`
 - [herd-1e5.txt](herd-1e5.txt): `SESSIONS=100000`

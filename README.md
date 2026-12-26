@@ -25,6 +25,8 @@ herd/target/release/herd totals --sessions 10000            # what they hold
 TRAILBOSS_BIN=/path/to/trailboss SESSIONS=100000 herd/run.sh
 ```
 
+Its log opens with the release's version, the settings, the machine, this repository's commit (`-dirty` if the tree had changes) and the binary's sha256, so each result names exactly what made it.
+
 A run writes gigabytes (the home, then the index), so on your own machine `WORK` must be on a tmpfs, to spare the disk: it defaults to `/dev/shm/herd`, and `run.sh` refuses a folder that isn't on one. Only the workflow's runner, thrown away after, uses its disk.
 
 | Figure | Settings |
