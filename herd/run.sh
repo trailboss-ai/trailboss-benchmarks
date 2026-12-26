@@ -47,11 +47,13 @@ timed() {
   read -r secs kb < "$work/time.txt"
 }
 write() {  # write FROM N: sessions FROM..FROM+N, PARTS generators at once
-  local k
+  local k pids=()
   for ((k = 0; k < parts; k++)); do
     "$herd" write "$HOME" --sessions "$2" --from "$1" --part "$k/$parts" --seed "$seed" &
+    pids+=($!)
   done
-  wait
+  # By their ids: a bare wait in bash 5.2 also waits for the tee above, which never ends.
+  wait "${pids[@]}"
 }
 size() { du -sb "$1" | cut -f1; }
 mb() { awk -v b="$1" 'BEGIN { printf "%.1f MB", b / 1e6 }'; }
