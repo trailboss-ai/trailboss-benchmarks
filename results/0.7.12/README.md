@@ -28,6 +28,33 @@ Two runs of the herd profile with Trailboss 0.7.12 on GitHub's `ubuntu-24.04` ru
 | Every answer matched the seed | yes | yes |
 <!-- end -->
 
+### Change from 0.7.11
+
+<!-- change herd 0.7.11 0.7.12 -->
+Not comparable: the two runs don't name the same processor (`== cpu:` in each log), so a difference may be the machine, not the release. The figures are side by side, without percentages.
+
+| 0.7.11 → 0.7.12 | 10,000 sessions | 100,000 sessions |
+|---|---|---|
+| Where | 24 CPUs → `ubuntu-24.04` | 24 CPUs → `ubuntu-24.04` |
+| Processor | not logged | not logged |
+| First index | 5.36 s → 18.1 s | 56.8 s → 184 s |
+| First index, peak memory | 11 MB → 16 MB | 26 MB → 53 MB |
+| 1% more sessions | 0.13 s → 0.45 s | 1.37 s → 4.22 s |
+| Nothing new | 0.08 s → 0.24 s | 0.87 s → 2.17 s |
+| `sessions`, median | 5.11 s → 0.47 s | 508 s → 4.31 s |
+| `sessions -n 1000`, median | 5.11 s → 0.50 s | 509 s → 4.57 s |
+| `sessions --filter p007`, median | 0.33 s → 0.46 s | 12.8 s → 4.57 s |
+| `search (common word)`, median | 0.10 s → 0.30 s | 1.13 s → 2.82 s |
+| `search (rare word)`, median | 0.08 s → 0.29 s | 0.86 s → 2.38 s |
+| `usage`, median | 0.23 s → 0.48 s | 2.55 s → 4.53 s |
+| `usage --by model`, median | 0.20 s → 0.46 s | 2.19 s → 4.03 s |
+| `usage --by project`, median | 0.21 s → 0.42 s | 2.30 s → 3.93 s |
+| `usage --by session`, median | 0.24 s → 0.47 s | 2.67 s → 4.40 s |
+| `insights`, median | 1.01 s → 1.40 s | 10.9 s → 11.8 s |
+| `thread`, median | 0.08 s → 0.23 s | 0.87 s → 2.14 s |
+| Commands, highest peak memory | 23 MB → 34 MB | 149 MB → 246 MB |
+<!-- end -->
+
 Every answer matched the seed in both. Listing sessions now grows in step with the number of sessions, like the other commands: 0.47 s at 10,000 and 4.3 s at 100,000, where 0.7.11 took 5.1 s and 508 s on a much faster machine.
 
 The runner has a sixth of the CPUs of the machine 0.7.11 ran on, so the other figures don't compare across the two releases; compare a release's runs with each other, or runs on the same runner.

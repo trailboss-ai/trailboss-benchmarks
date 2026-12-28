@@ -10,9 +10,15 @@ of these lines and runs to <!-- end -->, and is replaced on each run:
   <!-- trends -->                        results/trends.md: a table per size, a row per release
   <!-- releases -->                      RESULTS.md: a line per release
 
-Run it from anywhere: python3 results/tables.py. It reads only the files beside it.
+Every release after the first has a change block from the release before. Its percentages show
+only when both runs name the same processor (`== cpu:`, logged since 0.7.13's runs): runners of
+one label land on different hardware, and a different processor isn't a change of release.
+
+Run it from anywhere: python3 results/tables.py. With --check it changes nothing and fails if a
+page isn't what the outputs give, or a release's page lacks its blocks, naming it. It reads only
+the files beside it.
 """
-import os, re
+import os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -35,12 +41,18 @@ def parse(release, size):
     if not os.path.exists(path):
         return None
     t = open(path).read()
-    m = re.search(r'^== machine: (\d+) CPUs, (\d+) GB, Linux (\S+)', t, re.M)
+
+    def need(m, what):
+        if not m:
+            sys.exit(f'tables: {os.path.relpath(path, ROOT)} has no {what} line; did the run finish?')
+        return m
+    m = need(re.search(r'^== machine: (\d+) CPUs, (\d+) GB, Linux (\S+)', t, re.M), 'machine')
     cpu = re.search(r'^== cpu: (.+)$', t, re.M)
     r = {'cpus': int(m[1]), 'hosted': 'azure' in m[3], 'cpu': cpu[1].strip() if cpu else None,
          'passed': 'every check passed' in t}
     for name, label in [('first', 'first scan'), ('more', r'after \d+ more'), ('none', 'nothing new')]:
-        x = re.search(rf'^{label}:\s+([\d.]+) s, peak (\d+) kB(?:, index ([\d.]+) MB)?', t, re.M)
+        x = need(re.search(rf'^{label}:\s+([\d.]+) s, peak (\d+) kB(?:, index ([\d.]+) MB)?', t, re.M),
+                 name + ' scan')
         r[name] = (float(x[1]), int(x[2]) / 1000, float(x[3]) if x[3] else None)
     r['commands'] = {}
     for c in COMMANDS:
@@ -67,8 +79,9 @@ def size_mb(x):
     return f'{x / 1000:.1f} GB' if x >= 1000 else f'{x:.0f} MB'
 
 
-def pct(a, b):
-    return f' ({(b - a) / a * 100:+.0f}%)' if a else ''
+def comparable(x, y):
+    """Both runs on the same processor, as their logs name it."""
+    return bool(x['cpu']) and x['cpu'] == y['cpu'] and where(x) == where(y)
 
 
 def table(release):
@@ -91,11 +104,23 @@ def table(release):
 def change(a, b):
     pairs = [(label, parse(a, size), parse(b, size)) for size, label in SIZES]
     pairs = [(label, x, y) for label, x, y in pairs if x and y]
+    if not pairs:
+        return f'No run of {a} and {b} at the same size.\n'
+    same = all(comparable(x, y) for _, x, y in pairs)
+    note = '' if same else ('Not comparable: the two runs don\'t name the same processor (`== cpu:` in '
+                            'each log), so a difference may be the machine, not the release. The figures '
+                            'are side by side, without percentages.\n\n')
     head = f'| {a} → {b} | ' + ' | '.join(label for label, _, _ in pairs) + ' |\n|---|' + '---|' * len(pairs) + '\n'
 
     def arrow(f, fmt):
-        return lambda x, y: f'{fmt(f(x))} → {fmt(f(y))}{pct(f(x), f(y))}'
+        def show(x, y):
+            a, b = f(x), f(y)
+            change = f' ({(b - a) / a * 100:+.0f}%)' if same and a and fmt(a) != fmt(b) else ''
+            return f'{fmt(a)} → {fmt(b)}{change}'
+        return show
     rows = [('Where', lambda x, y: where(x) if where(x) == where(y) else f'{where(x)} → {where(y)}'),
+            ('Processor', lambda x, y: (x['cpu'] or 'not logged') if x['cpu'] == y['cpu']
+             else f"{x['cpu'] or 'not logged'} → {y['cpu'] or 'not logged'}"),
             ('First index', arrow(lambda r: r['first'][0], s)),
             ('First index, peak memory', arrow(lambda r: r['first'][1], mb)),
             ('1% more sessions', arrow(lambda r: r['more'][0], s)),
@@ -105,7 +130,7 @@ def change(a, b):
                      if c in x['commands'] and c in y['commands'] else ''))
     rows.append(('Commands, highest peak memory',
                  arrow(lambda r: max(v[2] for v in r['commands'].values()), mb)))
-    return head + ''.join(f'| {name} | ' + ' | '.join(f(x, y) for _, x, y in pairs) + ' |\n' for name, f in rows)
+    return note + head + ''.join(f'| {name} | ' + ' | '.join(f(x, y) for _, x, y in pairs) + ' |\n' for name, f in rows)
 
 
 def trends():
@@ -138,7 +163,7 @@ def release_lines():
     return ''.join(lines)
 
 
-def rewrite(path):
+def rewrite(path, check):
     text = open(path).read()
 
     def block(m):
@@ -153,12 +178,31 @@ def rewrite(path):
             body = release_lines()
         return f'{m[0].splitlines()[0]}\n{body}<!-- end -->'
     new = re.sub(r'<!-- (table|change|trends|releases)([^>]*)-->\n.*?<!-- end -->', block, text, flags=re.S)
-    if new != text:
+    if new != text and not check:
         open(path, 'w').write(new)
         print('rewrote', os.path.relpath(path, ROOT))
+    return new != text
 
 
-for rel in releases():
-    rewrite(os.path.join(HERE, rel, 'README.md'))
-rewrite(os.path.join(HERE, 'trends.md'))
-rewrite(os.path.join(ROOT, 'RESULTS.md'))
+def missing(rels):
+    """Releases whose page lacks its table, or its change from the release before."""
+    out = []
+    for prev, rel in zip([None] + rels, rels):
+        text = open(os.path.join(HERE, rel, 'README.md')).read()
+        if f'<!-- table herd {rel} -->' not in text:
+            out.append(f'results/{rel}/README.md (no table block)')
+        if prev and f'<!-- change herd {prev} {rel} -->' not in text:
+            out.append(f'results/{rel}/README.md (no change block from {prev})')
+    return out
+
+
+check = '--check' in sys.argv[1:]
+rels = releases()
+stale = missing(rels)
+for path in [os.path.join(HERE, rel, 'README.md') for rel in rels] + [
+        os.path.join(HERE, 'trends.md'), os.path.join(ROOT, 'RESULTS.md')]:
+    if rewrite(path, check):
+        stale.append(os.path.relpath(path, ROOT))
+if stale and (check or missing(rels)):
+    sys.exit('tables: not what the runs give (run python3 results/tables.py, add missing blocks): '
+             + ', '.join(stale))
