@@ -36,7 +36,7 @@ A run writes gigabytes (the home, then the index), so on your own machine `WORK`
 
 What it does, in order, each step a part of its output (also kept in `WORK/run.log`):
 
-1. **The header:** the release and its API version, the settings, the machine (CPUs, memory, kernel), this repository's commit (`-dirty` if the tree had changes) and the binary's sha256, so each result names exactly what made it.
+1. **The header:** the release and its API version, the settings, the machine (CPUs, memory, kernel) and its processor, this repository's commit (`-dirty` if the tree had changes) and the binary's sha256, so each result names exactly what made it.
 2. **The home:** sessions 0 to `SESSIONS - 1` written, with the size of the Claude Code and Codex folders and the time it took.
 3. **`== index`:** `trailboss scan` from nothing; then sessions `SESSIONS` to `SESSIONS + ADD - 1` written and `scan` again; then `scan` with nothing new. Each with its time, its peak memory and the index's size.
 4. **`== commands`:** each asked `RUNS` times, with its median and worst wall time and its worst peak memory:
@@ -83,7 +83,7 @@ It downloads that release's Linux binary for the runner's architecture and its `
 
 ## Results
 
-GitHub keeps a run's summary only for a while, so every run we publish is copied here: `results/<release>/` holds each run's whole output as it printed it (`herd-1e4.txt` for 10,000 sessions, `herd-1e5.txt` for 100,000) and a `README.md` that says where it ran (a GitHub runner, or which machine) and what stands out. [RESULTS.md](RESULTS.md) collects the main figures of every release in tables: the indexing lines, and the median of each command.
+GitHub keeps a run's summary only for a while, so every run we publish is copied here: `results/<release>/` holds each run's whole output as it printed it (`herd-1e4.txt` for 10,000 sessions, `herd-1e5.txt` for 100,000) and a `README.md` that says where it ran (a GitHub runner, or which machine) and what stands out. Each release's page holds generated blocks around the text written by hand: its runs' table and its change from the release before. `python3 results/tables.py` writes them from the outputs, with [results/trends.md](results/trends.md) (each size, release by release) and the release list in [RESULTS.md](RESULTS.md); run it after adding a release's outputs, and add a `<!-- change herd PREVIOUS RELEASE -->` block to its page only when both ran on the same kind of machine.
 
 ## What's measured, and what isn't
 

@@ -60,6 +60,8 @@ mb() { awk -v b="$1" 'BEGIN { printf "%.1f MB", b / 1e6 }'; }
 
 echo "== trailboss $("$tb" version | head -1), herd: SESSIONS=$sessions ADD=$add SEED=$seed RUNS=$runs"
 echo "== machine: $(nproc) CPUs, $(awk '/MemTotal/ {printf "%.0f GB", $2 / 1e6}' /proc/meminfo), $(uname -sr)"
+# The processor too: runners of one label land on different ones, and query times follow.
+echo "== cpu: $(awk -F': ' '/^model name/ {print $2; exit}' /proc/cpuinfo)"
 echo "== source: $(git -C "$here" describe --always --dirty --abbrev=12 2> /dev/null || echo unknown), binary sha256 $(sha256sum "$tb" | cut -d" " -f1)"
 
 start=$(date +%s.%N)
