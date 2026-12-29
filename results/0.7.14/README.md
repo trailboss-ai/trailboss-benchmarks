@@ -55,4 +55,4 @@ Not comparable: the two runs don't name the same processor (`== cpu:` in each lo
 | Commands, highest peak memory | 21 MB → 21 MB | 95 MB → 95 MB |
 <!-- end -->
 
-Every answer matched the seed in both. 0.7.13's logs don't name their processor, so the change from it isn't comparable; these are the first runs that do, and the next release's change against them will be. 0.7.14 changed memory, which herd doesn't exercise. The first index of 10,000 sessions took 24.8 s against 10.5 s, on another processor; the rerun on a known processor will say whether that is the machine.
+Every answer matched the seed in both. 0.7.13's logs don't name their processor, so the change from it isn't comparable; these are the first runs that do, and the next release's change against them will be. 0.7.14 changed memory, which herd doesn't exercise. The first index of 10,000 sessions took 24.8 s against 10.5 s, on another processor; the next release's run on the same processor will say whether that is the machine.
