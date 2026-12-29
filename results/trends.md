@@ -7,6 +7,7 @@ Each size, a row per release, newest first; each release's page has the whole ta
 
 | Release | Where | First index | Index size | Nothing new | `sessions` | `sessions --filter` | `search` | `usage` | `usage --by session` | `insights` | `thread` |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| [0.7.14](0.7.14/README.md) | `ubuntu-24.04`, AMD EPYC 9V74 80-Core Processor | 24.8 s, 12 MB | 157 MB | 0.36 s | 0.52 s | 0.57 s | 0.36 s | 0.57 s | 0.63 s, 21 MB | 1.60 s | 0.41 s |
 | [0.7.13](0.7.13/README.md) | `ubuntu-24.04` | 10.5 s, 12 MB | 157 MB | 0.24 s | 0.52 s | 0.51 s | 0.27 s | 0.55 s | 0.52 s, 21 MB | 1.78 s | 0.23 s |
 | [0.7.12](0.7.12/README.md) | `ubuntu-24.04` | 18.1 s, 16 MB | 157 MB | 0.24 s | 0.47 s | 0.46 s | 0.30 s | 0.48 s | 0.47 s, 34 MB | 1.40 s | 0.23 s |
 | [0.7.11](0.7.11/README.md) | 24 CPUs | 5.36 s, 11 MB | 156 MB | 0.08 s | 5.11 s | 0.33 s | 0.10 s | 0.23 s | 0.24 s, 23 MB | 1.01 s | 0.08 s |
@@ -15,6 +16,7 @@ Each size, a row per release, newest first; each release's page has the whole ta
 
 | Release | Where | First index | Index size | Nothing new | `sessions` | `sessions --filter` | `search` | `usage` | `usage --by session` | `insights` | `thread` |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| [0.7.14](0.7.14/README.md) | `ubuntu-24.04`, AMD EPYC 9V45 96-Core Processor | 136 s, 29 MB | 1.6 GB | 1.72 s | 3.75 s | 3.69 s | 2.19 s | 3.81 s | 3.70 s, 95 MB | 11.4 s | 1.72 s |
 | [0.7.13](0.7.13/README.md) | `ubuntu-24.04` | 115 s, 28 MB | 1.6 GB | 2.30 s | 5.57 s | 5.46 s | 2.74 s | 5.80 s | 5.56 s, 95 MB | 19.2 s | 2.28 s |
 | [0.7.12](0.7.12/README.md) | `ubuntu-24.04` | 184 s, 53 MB | 1.6 GB | 2.17 s | 4.31 s | 4.57 s | 2.82 s | 4.53 s | 4.40 s, 246 MB | 11.8 s | 2.14 s |
 | [0.7.11](0.7.11/README.md) | 24 CPUs | 56.8 s, 26 MB | 1.6 GB | 0.87 s | 508 s | 12.8 s | 1.13 s | 2.55 s | 2.67 s, 149 MB | 10.9 s | 0.87 s |

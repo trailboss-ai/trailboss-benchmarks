@@ -5,6 +5,7 @@ Each release's runs, with the settings to repeat them, are in [results/](results
 ## Releases
 
 <!-- releases -->
+- [0.7.14](results/0.7.14/README.md): 10,000 and 100,000 sessions, on `ubuntu-24.04`, AMD EPYC 9V45 96-Core Processor and `ubuntu-24.04`, AMD EPYC 9V74 80-Core Processor.
 - [0.7.13](results/0.7.13/README.md): 10,000 and 100,000 sessions, on `ubuntu-24.04`.
 - [0.7.12](results/0.7.12/README.md): 10,000 and 100,000 sessions, on `ubuntu-24.04`.
 - [0.7.11](results/0.7.11/README.md): 10,000 and 100,000 sessions, on 24 CPUs.
